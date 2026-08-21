@@ -389,7 +389,7 @@ describe("theme files", () => {
     });
   });
 
-  it("keeps the Paper palette warm, quiet, and readable", () => {
+  it("keeps the Paper palette quiet and readable, with Codex-dark night tokens", () => {
     expectThemeColors(T3_CHAT_THEME.colors, {
       canvas: "#f4efe6",
       chrome: "#f4efe6",
@@ -406,16 +406,16 @@ describe("theme files", () => {
       sidebar: "#ece5d8",
     });
     expectThemeColors(T3_CHAT_THEME.variants!.dark!, {
-      canvas: "#1c1814",
-      chrome: "#1c1814",
-      surface: "#241f1a",
-      surfaceRaised: "#2c261f",
-      input: "#4a4238",
-      focus: "#d4784a",
-      messageSurface: "#322b23",
-      codeBackground: "#14110e",
-      sidebar: "#16130f",
-      sidebarBorder: "#3d362e",
+      canvas: "#212121",
+      chrome: "#212121",
+      surface: "#212121",
+      surfaceRaised: "#2f2f2f",
+      input: "#3a3a3a",
+      focus: "#ececec",
+      messageSurface: "#2f2f2f",
+      codeBackground: "#171717",
+      sidebar: "#171717",
+      sidebarBorder: "#262626",
     });
 
     for (const mode of ["light", "dark"] as const) {

@@ -204,3 +204,40 @@ describe("theme failure handling", () => {
     }
   });
 });
+
+describe("first-run theme defaults", () => {
+  it("wears Paper dark when nothing is stored, even on a light OS", async () => {
+    vi.stubGlobal("window", {
+      localStorage: createStorage(),
+      matchMedia: () => ({
+        matches: false,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      }),
+    });
+
+    const { readAppearanceModePreference, readThemePreference } = await import("./useTheme");
+
+    expect(readThemePreference()).toBe("t3-chat");
+    expect(readAppearanceModePreference("t3-chat")).toBe("dark");
+  });
+
+  it("keeps an explicit unthemed light preference", async () => {
+    const storage = createStorage();
+    storage.setItem("t3code:theme", "light");
+    vi.stubGlobal("window", {
+      localStorage: storage,
+      matchMedia: () => ({
+        matches: true,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      }),
+    });
+
+    const { readAppearanceModePreference, readThemePreference } = await import("./useTheme");
+
+    expect(readThemePreference()).toBe("light");
+    expect(readAppearanceModePreference("light")).toBe("light");
+  });
+});
+
