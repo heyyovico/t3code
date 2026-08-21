@@ -32,15 +32,20 @@ export const ProviderStatusBanner = memo(function ProviderStatusBanner({
   }
 
   const providerName = status.displayName?.trim() || formatProviderDriverKindLabel(status.driver);
+  const isGrok = status.driver === "grok";
   const isUnauthenticated = status.status === "error" && status.auth.status === "unauthenticated";
   const title = isUnauthenticated
     ? `${providerName} is unauthenticated`
     : `${providerName} provider status`;
   const message = isUnauthenticated
-    ? "Sign in via the CLI to authenticate again."
+    ? isGrok
+      ? "Run `grok login` to authenticate Grok Build. SuperGrok Heavy is the intended engine."
+      : "Sign in via the CLI to authenticate again."
     : (status.message ??
       (status.status === "error"
-        ? `${providerName} provider is unavailable.`
+        ? isGrok
+          ? "Install Grok Build from https://x.ai/cli and run `grok login`."
+          : `${providerName} provider is unavailable.`
         : `${providerName} provider has limited availability.`));
 
   return (

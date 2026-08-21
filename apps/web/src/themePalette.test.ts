@@ -212,7 +212,7 @@ describe("theme files", () => {
       colors: {
         canvas: canonical("#07152f"),
         accent: canonical("#67c2ff"),
-        placeholder: canonical("#968d9f"),
+        placeholder: getDefaultThemeColors("dark").placeholder,
       },
     });
   });
@@ -389,33 +389,33 @@ describe("theme files", () => {
     });
   });
 
-  it("keeps the T3 Chat palette faithful and readable", () => {
+  it("keeps the Paper palette quiet and readable, with Codex-dark night tokens", () => {
     expectThemeColors(T3_CHAT_THEME.colors, {
-      canvas: "#fdf7fd",
-      chrome: "#fdf7fd",
-      toolbarBorder: "#efbdeb",
-      toolbarControl: "#f3e6f5",
-      toolbarControlHover: "#eccfe3",
-      surfaceRaised: "#fdfafd",
-      input: "#e7c1dc",
-      focus: "#db2777",
-      messageSurface: "#f7def2",
-      codeBackground: "#f5ecf9",
-      codeForeground: "#673c8b",
-      accentSurface: "#f3e6f5",
-      sidebar: "#f2e1f4",
+      canvas: "#f4efe6",
+      chrome: "#f4efe6",
+      toolbarBorder: "#ddd4c4",
+      toolbarControl: "#e8e0d2",
+      toolbarControlHover: "#ddd4c4",
+      surfaceRaised: "#f8f4ec",
+      input: "#d4cbb8",
+      focus: "#c05621",
+      messageSurface: "#e8dfd0",
+      codeBackground: "#efe8db",
+      codeForeground: "#1a1612",
+      accentSurface: "#f0e4d4",
+      sidebar: "#ece5d8",
     });
     expectThemeColors(T3_CHAT_THEME.variants!.dark!, {
-      canvas: "#1f1a24",
-      chrome: "#1f1a24",
-      surface: "#29232d",
-      surfaceRaised: "#2c2631",
-      input: "#302029",
-      focus: "#db2777",
-      messageSurface: "#2b2431",
-      codeBackground: "#1f1a24",
-      sidebar: "#171018",
-      sidebarBorder: "#322028",
+      canvas: "#212121",
+      chrome: "#212121",
+      surface: "#212121",
+      surfaceRaised: "#2f2f2f",
+      input: "#3a3a3a",
+      focus: "#ececec",
+      messageSurface: "#2f2f2f",
+      codeBackground: "#171717",
+      sidebar: "#171717",
+      sidebarBorder: "#262626",
     });
 
     for (const mode of ["light", "dark"] as const) {
@@ -437,8 +437,8 @@ describe("theme files", () => {
     for (const theme of [T3_CHAT_THEME, GROVE_THEME, OCEAN_THEME, EMBER_THEME, IRIS_THEME]) {
       expect(getThemeDefinition(theme.id)).toBe(theme);
       expect(getThemeModes(theme)).toEqual(["light", "dark"]);
-      expect(theme.sidebarArtwork).toBe(true);
-      expect(themeAllowsSidebarArtwork(theme.id)).toBe(true);
+      expect(theme.sidebarArtwork).toBe(theme.id !== "t3-chat");
+      expect(themeAllowsSidebarArtwork(theme.id)).toBe(theme.id !== "t3-chat");
       expect(theme.colors.accent).toMatch(/^oklch\(/);
       expect(theme.variants?.dark?.accent).toMatch(/^oklch\(/);
 

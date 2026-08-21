@@ -16,6 +16,8 @@ import {
   THEME_APPEARANCE_MODE_STORAGE_KEY,
   THEME_FOLLOW_SYSTEM_STORAGE_KEY,
   THEME_HALVES_STORAGE_KEY,
+  DEFAULT_THEME_PREFERENCE,
+  DEFAULT_THEME_APPEARANCE_MODE,
   ThemePreference,
   type ThemeAppearance,
   type ThemeHalves,
@@ -36,10 +38,10 @@ type DesktopThemeBridge = Pick<DesktopBridge, "setTheme">;
 const STORAGE_KEY = "t3code:theme";
 const MEDIA_QUERY = "(prefers-color-scheme: dark)";
 const DEFAULT_THEME_SNAPSHOT: ThemeSnapshot = {
-  theme: "system",
+  theme: DEFAULT_THEME_PREFERENCE,
   systemDark: false,
-  followSystem: true,
-  appearanceMode: "system",
+  followSystem: false,
+  appearanceMode: DEFAULT_THEME_APPEARANCE_MODE,
   themeHalves: null,
 };
 
@@ -143,7 +145,8 @@ export function readAppearanceModePreference(theme: Theme): ThemePreferenceMode 
   }
 
   if (readStoredFollowSystem(theme)) return "system";
-  return getThemePreferenceMode(theme) ?? "light";
+  if (theme === "light" || theme === "dark") return theme;
+  return DEFAULT_THEME_APPEARANCE_MODE;
 }
 
 function writeAppearanceModePreference(appearanceMode: ThemePreferenceMode): void {
@@ -176,7 +179,8 @@ export function readThemePreference(): Theme {
   if (raw !== null && isKnownThemePreference(raw)) {
     return canonicalThemePreference(raw);
   }
-  return DEFAULT_THEME_SNAPSHOT.theme;
+  // First-run (no key) wears Paper. An unknown stored id stays unthemed.
+  return raw === null ? DEFAULT_THEME_PREFERENCE : "system";
 }
 
 export function writeThemePreference(theme: Theme): void {
