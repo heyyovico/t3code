@@ -77,7 +77,7 @@ const withInstanceIdentity =
 export const GrokDriver: ProviderDriver<GrokSettings, GrokDriverEnv> = {
   driverKind: DRIVER_KIND,
   metadata: {
-    displayName: "Grok",
+    displayName: "Grok Build",
     supportsMultipleInstances: true,
   },
   configSchema: GrokSettings,

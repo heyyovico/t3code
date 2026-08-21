@@ -2,6 +2,7 @@ import {
   DEFAULT_MODEL,
   DEFAULT_MODEL_BY_PROVIDER,
   defaultInstanceIdForDriver,
+  PREFERRED_DEFAULT_PROVIDER,
   ProviderDriverKind,
   type ModelCapabilities,
   type ProviderInstanceId,
@@ -13,7 +14,7 @@ import { createModelCapabilities, normalizeModelSlug } from "@t3tools/shared/mod
 const EMPTY_CAPABILITIES: ModelCapabilities = createModelCapabilities({
   optionDescriptors: [],
 });
-const DEFAULT_DRIVER_KIND = ProviderDriverKind.make("codex");
+const DEFAULT_DRIVER_KIND = PREFERRED_DEFAULT_PROVIDER;
 
 export function formatProviderDriverKindLabel(provider: ProviderDriverKind): string {
   return provider
@@ -73,6 +74,12 @@ export function resolveSelectableProvider(
   const requestedEntry = providers.find((candidate) => candidate.instanceId === provider);
   if (requestedEntry?.enabled) {
     return requestedEntry.driver;
+  }
+  const preferred = providers.find(
+    (candidate) => candidate.enabled && candidate.driver === DEFAULT_DRIVER_KIND,
+  );
+  if (preferred) {
+    return preferred.driver;
   }
   return providers.find((candidate) => candidate.enabled)?.driver ?? DEFAULT_DRIVER_KIND;
 }

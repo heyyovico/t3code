@@ -32,7 +32,7 @@ import {
 import { makeGrokAcpRuntime, resolveGrokAcpBaseModelId } from "../acp/GrokAcpSupport.ts";
 
 const GROK_PRESENTATION = {
-  displayName: "Grok",
+  displayName: "Grok Build",
   badgeLabel: "Early Access",
   showInteractionModeToggle: false,
   requiresNewThreadForModelChange: true,
@@ -71,7 +71,7 @@ export function buildInitialGrokProviderSnapshot(
           version: null,
           status: "warning",
           auth: { status: "unknown" },
-          message: "Grok is disabled in T3 Code settings.",
+          message: "Grok Build is disabled in T3 Code settings.",
         },
       });
     }
@@ -86,7 +86,7 @@ export function buildInitialGrokProviderSnapshot(
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Checking Grok CLI availability...",
+        message: "Checking Grok Build CLI availability...",
       },
     });
   });
@@ -180,7 +180,7 @@ export const checkGrokProviderStatus = Effect.fn("checkGrokProviderStatus")(func
         version: null,
         status: "warning",
         auth: { status: "unknown" },
-        message: "Grok is disabled in T3 Code settings.",
+        message: "Grok Build is disabled in T3 Code settings.",
       },
     });
   }
@@ -206,8 +206,8 @@ export const checkGrokProviderStatus = Effect.fn("checkGrokProviderStatus")(func
         status: "error",
         auth: { status: "unknown" },
         message: isCommandMissingCause(error)
-          ? "Grok CLI (`grok`) is not installed or not on PATH."
-          : "Failed to execute Grok CLI health check.",
+          ? "Grok Build is not installed. Install the CLI from https://x.ai/cli, then run `grok login`. SuperGrok Heavy is the intended engine."
+          : "Failed to run the Grok Build CLI. If it is installed, run `grok login`. SuperGrok Heavy is the intended engine.",
       },
     });
   }
@@ -223,7 +223,7 @@ export const checkGrokProviderStatus = Effect.fn("checkGrokProviderStatus")(func
         version: null,
         status: "error",
         auth: { status: "unknown" },
-        message: "Grok CLI is installed but timed out while running `grok --version`.",
+        message: "Grok Build is installed but timed out on `grok --version`. Run `grok login` if you have not authenticated.",
       },
     });
   }
@@ -246,7 +246,7 @@ export const checkGrokProviderStatus = Effect.fn("checkGrokProviderStatus")(func
         version,
         status: "error",
         auth: { status: "unknown" },
-        message: "Grok CLI is installed but failed to run.",
+        message: "Grok Build is installed but failed to run. Try `grok login`, then retry.",
       },
     });
   }
@@ -269,7 +269,7 @@ export const checkGrokProviderStatus = Effect.fn("checkGrokProviderStatus")(func
         version,
         status: "error",
         auth: { status: "unknown" },
-        message: "Grok CLI is installed but ACP startup failed. Check server logs for details.",
+        message: "Grok Build is installed but ACP (`grok agent stdio`) failed. Run `grok login` if you have not authenticated. SuperGrok Heavy is the intended engine.",
       },
     });
   }
@@ -287,7 +287,8 @@ export const checkGrokProviderStatus = Effect.fn("checkGrokProviderStatus")(func
         version,
         status: "error",
         auth: { status: "unknown" },
-        message: `Grok CLI is installed but ACP startup timed out after ${GROK_ACP_MODEL_DISCOVERY_TIMEOUT_MS}ms.`,
+        message:
+          `Grok Build is installed but ACP (grok agent stdio) timed out after ${GROK_ACP_MODEL_DISCOVERY_TIMEOUT_MS}ms. Run grok login if you have not authenticated.`,
       },
     });
   }

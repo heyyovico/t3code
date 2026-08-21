@@ -116,7 +116,11 @@ function NoProjectsHero() {
                 What should we work on?
               </EmptyTitle>
               <EmptyDescription className="mt-2 text-sm text-muted-foreground/78">
-                Add a project to start your first thread.
+                Add a project to start your first thread. New threads use Grok Build when the{" "}
+                <code className="font-mono text-[0.85em]">grok</code> CLI is installed. If it is
+                missing, install Grok Build and run{" "}
+                <code className="font-mono text-[0.85em]">grok login</code>. SuperGrok Heavy is the
+                intended engine.
               </EmptyDescription>
               <div className="mt-6 flex justify-center">
                 <Button size="sm" onClick={openAddProject}>
